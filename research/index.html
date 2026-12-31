@@ -130,6 +130,11 @@
 			color: var(--accent)
 		}
 
+		.nav-links a[aria-current="page"] {
+			color: var(--ink);
+			box-shadow: inset 0 -2px 0 var(--accent)
+		}
+
 		.nav-cta {
 			font-size: 13px;
 			font-weight: 700;
@@ -670,8 +675,9 @@
 			<a class="brand" href="https://sajukhakurel074.github.io/" aria-label="Saju Khakurel home"><span class="brand-mark">SK</span><span>Saju
 					Khakurel</span></a>
 			<div class="nav-links">
+				<a href="https://sajukhakurel074.github.io/">Home</a>
 				<a href="https://sajukhakurel074.github.io/About_Me/">About</a>
-				<a href="https://sajukhakurel074.github.io/research/">Research</a>
+				<a href="https://sajukhakurel074.github.io/research/" aria-current="page">Research</a>
 				<a href="https://medium.com/@sajukhakurel" target="_blank" rel="noopener noreferrer">Writing</a>
 				<a href="https://sajukhakurel074.github.io/Teachings/">Teaching</a>
 			</div>
