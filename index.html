@@ -363,7 +363,35 @@
 			margin-bottom: 8px
 		}
 
-		.project-content>p:not(.project-type) {
+		.project-featured {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+			align-items: center
+		}
+
+		.project-featured .project-content {
+			padding: 26px 30px
+		}
+
+		@media(max-width:650px) {
+			.project-featured {
+				grid-template-columns: 1fr
+			}
+
+			.project-featured .project-content {
+				padding: 16px
+			}
+		}
+
+		.project-content>p.project-context {
+			font-size: 12.5px;
+			line-height: 1.5;
+			color: var(--ink);
+			margin: -2px 0 9px
+		}
+
+		.project-content>p:not(.project-type):not(.project-context) {
 			font-size: 14px;
 			line-height: 1.75;
 			color: var(--muted);
@@ -684,6 +712,7 @@
 			<a class="brand" href="https://sajukhakurel074.github.io/" aria-label="Saju Khakurel home"><span class="brand-mark">SK</span><span>Saju
 					Khakurel</span></a>
 			<div class="nav-links">
+				<a href="https://sajukhakurel074.github.io/" aria-current="page">Home</a>
 				<a href="https://sajukhakurel074.github.io/About_Me/">About me</a>
 				<a href="https://sajukhakurel074.github.io/research/">Research interests</a>
 				<a href="https://sajukhakurel074.github.io/Teachings/">Teaching</a>
@@ -719,6 +748,18 @@
 				<h2>Projects</h2>
 			</div>
 			<div class="project-grid">
+				<article class="project-card project-featured">
+					<a class="project-image" href="https://sajukhakurel074.github.io/thesis/"><img src="images/web/thesis-paths.svg"
+							alt="Diagram of four data paths into one shared IoT platform layer" loading="lazy"></a>
+					<div class="project-content">
+						<p class="project-type">INDUSTRIAL IOT · RESEARCH</p>
+						<h3>Comparing IoT Platforms, with an Open-Source Prototype</h3>
+						<p class="project-context">Master's thesis · University of Siegen · 2026</p>
+						<p>A framework that compares eight IoT platforms, including migration and maintainability, and a
+							prototype linking OPC&nbsp;UA paths through EdgeX Foundry and gateways to ThingsBoard. Supervised by
+							Prof. Lochau.</p><a class="text-link" href="https://sajukhakurel074.github.io/thesis/">View project</a>
+					</div>
+				</article>
 				<article class="project-card">
 					<a class="project-image" href="https://sajukhakurel074.github.io/OTA_Updates/" target="_blank"
 						rel="noopener noreferrer"><img src="images/web/microcontoller.jpg"
@@ -726,6 +767,7 @@
 					<div class="project-content">
 						<p class="project-type">EMBEDDED SYSTEMS · FIRMWARE</p>
 						<h3>Bootloaders and Over-the-Air Updates</h3>
+						<p class="project-context">R&amp;D work at Yatri · 2021–2024</p>
 						<p>Over-the-air update workflows for ESP32 and STM32, the same problem I worked on for
 							electric motorcycles and charging stations.</p><a class="text-link"
 							href="https://sajukhakurel074.github.io/OTA_Updates/" target="_blank"
@@ -740,6 +782,7 @@
 					<div class="project-content">
 						<p class="project-type">IOT · SYSTEM INTEGRATION</p>
 						<h3>Connected Greenhouse IoT</h3>
+						<p class="project-context">Master's, 3rd semester · Université d’Orléans · 2025</p>
 						<p>An ESP32-S3 and FreeRTOS node with I2C sensors and a local interface, linked to MQTT,
 							Node-RED, InfluxDB and Grafana. Team project; I handled integration and validation.</p>
 						<a class="text-link" href="https://sajukhakurel074.github.io/Connected_GreenHouse_IOT/"
@@ -754,6 +797,7 @@
 					<div class="project-content">
 						<p class="project-type">MACHINE LEARNING · SENSORS</p>
 						<h3>Activity Recognition on a Memory-Constrained Smartwatch</h3>
+						<p class="project-context">Master's, 2nd semester · University of Siegen · 2025</p>
 						<p>Four network types compared for recognising 19 basketball activities from wrist
 							accelerometer data on the Bangle.js 2 (256 KB RAM), supervised by Prof. Van Laerhoven.</p><a class="text-link"
 							href="https://sajukhakurel074.github.io/Activity-Recognition-on-Memory-Constrained-Smartwatch/"
@@ -767,7 +811,8 @@
 					<div class="project-content">
 						<p class="project-type">ROBOTICS · CONTROL</p>
 						<h3>Disinfectant Spraying Robot</h3>
-						<p>A NAST-funded, Bluetooth-controlled mobile robot with a two-axis spray arm, built on an
+						<p class="project-context">One of ten NAST-funded COVID-19 projects · 2020</p>
+						<p>A Bluetooth-controlled mobile robot with a two-axis spray arm, built on an
 							Arduino Mega 2560.</p><a class="text-link"
 							href="https://sajukhakurel074.github.io/Disinfecting_Robot/" target="_blank"
 							rel="noopener noreferrer">View project</a>
@@ -780,6 +825,7 @@
 					<div class="project-content">
 						<p class="project-type">ROBOTICS · MAPPING</p>
 						<h3>Simultaneous Localization and Mapping</h3>
+						<p class="project-context">Bachelor's minor project, 6th semester · Pulchowk Campus</p>
 						<p>LiDAR-based localisation and occupancy-grid mapping with ROS on a TurtleBot3, in Gazebo and
 							RViz.</p><a class="text-link" href="https://sajukhakurel074.github.io/SLAM/" target="_blank"
 							rel="noopener noreferrer">View project</a>
@@ -793,6 +839,7 @@
 					<div class="project-content">
 						<p class="project-type">MACHINE LEARNING · SIGNALS</p>
 						<h3>Automatic Modulation Classification</h3>
+						<p class="project-context">Bachelor's final-year project · Pulchowk Campus · 2021–2022</p>
 						<p>LSTM, Bi-LSTM and attention models that classify 11 modulation types from IQ samples
 							(RadioML2016.10A).</p><a class="text-link"
 							href="https://sajukhakurel074.github.io/Automatic_Modulation_Clastification_using_DL/"

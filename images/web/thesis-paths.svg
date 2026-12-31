@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 1000" font-family="Helvetica, Arial, sans-serif">
+  <title>Four input paths into one shared open-source IoT platform layer</title>
+  <rect width="1580" height="1000" fill="#f4eee9"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#806b7d"/></marker>
+  </defs>
+  <g font-size="22" font-weight="700" letter-spacing="3" fill="#806b7d" text-anchor="middle">
+    <text x="270" y="90">DATA SOURCES</text><text x="810" y="90">ADAPTATION</text><text x="1330" y="90">PLATFORM LAYER</text>
+  </g>
+  <g fill="none" stroke="#806b7d" stroke-width="4" marker-end="url(#ar)">
+    <path d="M460 400 C530 400 530 210 596 210"/><path d="M460 400 L596 400"/><path d="M460 400 C530 400 530 590 596 590"/>
+    <path d="M1020 210 L1156 210"/><path d="M1020 400 L1156 400"/><path d="M1020 590 L1156 590"/><path d="M460 780 L1156 780"/>
+  </g>
+  <g fill="#fffdfb" stroke="#d8ccc6" stroke-width="3">
+    <rect x="80" y="300" width="380" height="200" rx="18"/><rect x="80" y="705" width="380" height="150" rx="18"/>
+    <rect x="600" y="150" width="420" height="120" rx="18"/><rect x="600" y="340" width="420" height="120" rx="18"/><rect x="600" y="530" width="420" height="120" rx="18"/>
+  </g>
+  <rect x="1160" y="130" width="340" height="740" rx="22" fill="#806b7d"/>
+  <g fill="#3a3237" font-size="32" text-anchor="middle">
+    <text x="270" y="390" font-weight="700">Simulated</text><text x="270" y="432" font-weight="700">OPC UA server</text>
+    <text x="270" y="772" font-weight="700">Workflow events</text><text x="270" y="814" font-size="26" fill="#6f666b">mock services</text>
+    <text x="810" y="221" font-weight="700">Commercial gateway</text>
+    <text x="810" y="394" font-weight="700">EdgeX Foundry</text><text x="810" y="432" font-size="26" fill="#6f666b">+ MQTT bridge</text>
+    <text x="810" y="601" font-weight="700">ThingsBoard IoT Gateway</text>
+  </g>
+  <g fill="#fff" text-anchor="middle">
+    <text x="1330" y="470" font-size="40" font-weight="700">ThingsBoard CE</text>
+    <text x="1330" y="520" font-size="26">shared layer</text>
+    <text x="1330" y="580" font-size="22" opacity=".85">rules · alarms · dashboards</text>
+  </g>
+</svg>
