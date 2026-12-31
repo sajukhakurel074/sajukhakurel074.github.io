@@ -742,10 +742,59 @@
 			margin: 22px 0 18px
 		}
 
+		.steps {
+			list-style: none;
+			counter-reset: s;
+			margin: 0;
+			padding: 0
+		}
+
+		.steps li {
+			counter-increment: s;
+			position: relative;
+			display: grid;
+			grid-template-columns: 210px minmax(0, 1fr);
+			gap: 16px;
+			padding: 11px 0 11px 44px;
+			border-bottom: 1px dashed var(--line);
+			font-size: 14.5px
+		}
+
+		.steps li::before {
+			content: counter(s);
+			position: absolute;
+			left: 0;
+			top: 9px;
+			width: 26px;
+			height: 26px;
+			border-radius: 50%;
+			background: var(--accent);
+			color: #fff;
+			font-size: 12px;
+			font-weight: 700;
+			display: grid;
+			place-items: center
+		}
+
+		.steps strong {
+			color: var(--ink)
+		}
+
+		.steps span {
+			color: var(--muted)
+		}
+
+		@media(max-width:650px) {
+			.steps li {
+				grid-template-columns: 1fr;
+				gap: 2px
+			}
+		}
+
 		.thesis-figure img {
 			width: 100%;
 			height: auto;
-			max-width: 760px;
+			max-width: 900px;
 			border-radius: 10px;
 			border: 1px solid var(--line)
 		}
@@ -808,10 +857,24 @@
 			</ol>
 
 			<div class="thesis-block">
+				<h3>Method</h3>
+				<div>
+					<ol class="steps">
+						<li><strong>Literature analysis</strong><span>Evaluation dimensions and the gap in existing comparisons</span></li>
+						<li><strong>Requirements analysis</strong><span>Industrial requirements and use-case scenarios</span></li>
+						<li><strong>Criteria catalogue</strong><span>14 categories with 65 sub-parameters</span></li>
+						<li><strong>Platform selection</strong><span>Eight commercial and open-source systems</span></li>
+						<li><strong>Evaluation and scoring</strong><span>Evidence-based scores for each system</span></li>
+						<li><strong>Prototype</strong><span>Four integration paths, built and tested locally</span></li>
+						<li><strong>Interpretation</strong><span>Staged options for further examination</span></li>
+					</ol>
+				</div>
+			</div>
+
+			<div class="thesis-block">
 				<h3>A comparison framework</h3>
 				<div>
-					<p>I reviewed the criteria commonly used to compare industrial IoT platforms and grouped them into
-						14 categories. Existing comparisons mostly support the first choice of a platform, so I added
+					<p>I reviewed the criteria commonly used to compare industrial IoT platforms and grouped them into 14 categories with 65 sub-parameters. Existing comparisons mostly support the first choice of a platform, so I added
 						migration and long-term maintainability. I then scored eight commercial and open-source
 						systems on a 0–5 scale, recording the evidence behind each score so the values can be checked
 						and updated.</p>
@@ -843,9 +906,13 @@
 						commercial gateway, through EdgeX Foundry with a small Python MQTT bridge, and through the
 						ThingsBoard IoT Gateway. Single sign-on was set up with Keycloak. All data was simulated or
 						generated locally.</p>
-					<figure class="thesis-figure"><img src="../images/web/thesis-paths.svg" width="1580" height="1000"
-							alt="Diagram: a simulated OPC UA server feeds three adaptation paths (a commercial gateway, EdgeX Foundry with an MQTT bridge, and the ThingsBoard IoT Gateway), and workflow events from mock services go directly; all four reach a shared ThingsBoard CE platform layer.">
-						<figcaption>The four input paths of the prototype, all ending in the same platform layer.</figcaption>
+					<figure class="thesis-figure"><a href="../images/web/thesis-paths-detail.svg" target="_blank" rel="noopener"><img src="../images/web/thesis-paths-detail.svg" width="1620" height="960"
+							alt="Diagram: a simulated OPC UA server feeds three paths into ThingsBoard CE. Path 1 uses a commercial OPC UA gateway and an IoT gateway that publishes MQTT. Path 2 uses the EdgeX OPC UA device service, core metadata, the internal MQTT event bus and a Python MQTT bridge. Path 3 uses the ThingsBoard IoT Gateway with explicit node mapping. A fourth path sends workflow events from mock services. Inside ThingsBoard CE: MQTT transport, rule chain, time-series storage, dashboards and alarms."></a>
+						<figcaption>The prototype's integration paths. The platform layer stays the same while the shop-floor path changes. Select the figure to enlarge it.</figcaption>
+					</figure>
+					<figure class="thesis-figure"><img src="../images/web/thesis-sso.svg" width="1620" height="330" loading="lazy"
+							alt="Single sign-on flow: the browser opens the ThingsBoard login page, chooses login with Keycloak, the user authenticates in Keycloak, Keycloak returns an OpenID Connect code and tokens, and ThingsBoard opens an authenticated session.">
+						<figcaption>Single sign-on between ThingsBoard CE and Keycloak.</figcaption>
 					</figure>
 					<p class="stack">OPC&nbsp;UA · MQTT · REST · ThingsBoard CE · EdgeX Foundry · ThingsBoard IoT Gateway
 						· Keycloak · PostgreSQL · Docker · Python</p>
